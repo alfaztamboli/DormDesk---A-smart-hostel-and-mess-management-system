@@ -1,0 +1,196 @@
+:root {
+  --blue: #5b9bff;
+  --navy: #0b1530;
+  --white: #ffffff;
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --danger: #ff8a8a;
+  --ok: #7be3a4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* ---------- Hero with your photo as background ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #1CB5E0 0%, #000851 100%);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(8, 16, 40, 0.55) 0%, rgba(8, 16, 40, 0.35) 45%, rgba(8, 16, 40, 0.75) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* ---------- Brand (left) ---------- */
+.logo {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.logo span { color: var(--blue); }
+
+.tagline {
+  margin-top: 18px;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  letter-spacing: 3px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.tagline-line {
+  width: 220px;
+  height: 3px;
+  margin-top: 18px;
+  background: var(--blue);
+  border-radius: 2px;
+}
+
+.brand-desc {
+  margin-top: 22px;
+  max-width: 420px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Auth card (right) ---------- */
+.auth-side { display: flex; justify-content: flex-end; }
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 12px;
+}
+
+.role-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 11px 4px;
+  font: 500 0.8rem "Poppins", sans-serif;
+  color: rgba(255, 255, 255, 0.75);
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.role-tab:hover { color: var(--white); }
+.role-tab.active { background: var(--blue); color: var(--white); }
+.role-icon { font-size: 1.15rem; }
+
+.auth-title { margin-top: 22px; font-size: 1.35rem; font-weight: 600; }
+.auth-sub { margin: 4px 0 16px; font-size: 0.84rem; color: rgba(255, 255, 255, 0.72); }
+
+.field { margin-bottom: 13px; }
+.field label { display: block; margin-bottom: 5px; font-size: 0.8rem; font-weight: 500; color: rgba(255, 255, 255, 0.9); }
+
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-wrap input {
+  width: 100%;
+  padding: 11px 14px;
+  font: 400 0.92rem "Poppins", sans-serif;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.input-wrap input::placeholder { color: rgba(255, 255, 255, 0.45); }
+.input-wrap input:focus { border-color: var(--blue); background: rgba(255, 255, 255, 0.18); }
+.input-wrap input.invalid { border-color: var(--danger); }
+
+.prefix {
+  position: absolute;
+  left: 14px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+.input-wrap:has(.prefix) input { padding-left: 50px; }
+
+.toggle-pass {
+  position: absolute;
+  right: 10px;
+  padding: 4px 6px;
+  font: 500 0.74rem "Poppins", sans-serif;
+  color: var(--blue);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.input-wrap:has(.toggle-pass) input { padding-right: 56px; }
+
+.error-text { margin-top: 4px; font-size: 0.75rem; color: var(--danger); }
+
+.feedback { margin: 4px 0 12px; padding: 10px 12px; font-size: 0.82rem; border-radius: 9px; }
+.feedback.error { color: #ffd0d0; background: rgba(255, 90, 90, 0.18); border: 1px solid rgba(255, 138, 138, 0.5); }
+.feedback.success { color: #c9f7dc; background: rgba(60, 200, 120, 0.18); border: 1px solid rgba(123, 227, 164, 0.5); }
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  font: 600 0.95rem "Poppins", sans-serif;
+  color: var(--white);
+  background: var(--blue);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s;
+}
+.submit-btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.switch-line { margin-top: 14px; text-align: center; font-size: 0.84rem; color: rgba(255, 255, 255, 0.8); }
+.switch-line.muted { color: rgba(255, 255, 255, 0.6); }
+.link-btn { font: 600 0.84rem "Poppins", sans-serif; color: var(--blue); background: none; border: none; cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+
+/* ---------- Mobile / tablet ---------- */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; gap: 32px; padding: 40px 18px; }
+  .brand { text-align: center; }
+  .tagline-line, .brand-desc { margin-left: auto; margin-right: auto; }
+  .auth-side { justify-content: center; }
+}
