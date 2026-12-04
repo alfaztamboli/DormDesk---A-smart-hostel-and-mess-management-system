@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { api } from "../api.js";
+import { useAuth, dashboardPath } from "../context/AuthContext.jsx";
 import { validators } from "../utils/validators.js";
 
 const ROLES = [
@@ -24,6 +27,9 @@ function fieldsFor(role, mode) {
 }
 
 export default function AuthCard() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
   const [role, setRole] = useState("hostel_admin");
   const [mode, setMode] = useState("login"); // "login" | "signup"
   const [values, setValues] = useState({});
@@ -81,7 +87,7 @@ export default function AuthCard() {
 
     setLoading(true);
     try {
-      const endpoint = activeMode === "signup" ? "/api/auth/signup" : "/api/auth/login";
+      const endpoint = activeMode === "signup" ? "/auth/signup" : "/auth/login";
       const body =
         activeMode === "signup"
           ? { role, name: values.name.trim(), email: values.email.trim(), phone: values.phone, password: values.password }
@@ -89,25 +95,12 @@ export default function AuthCard() {
           ? { role, loginId: values.studentId.trim(), password: values.loginPassword }
           : { role, email: values.email.trim(), password: values.loginPassword };
 
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        setFeedback({ type: "error", text: data.message || "Something went wrong." });
-      } else {
-        localStorage.setItem("dormdesk_token", data.token);
-        localStorage.setItem("dormdesk_user", JSON.stringify(data.user));
-        setFeedback({
-          type: "success",
-          text: `Welcome, ${data.user.name}! (Dashboard coming in the next phase.)`,
-        });
-      }
-    } catch {
-      setFeedback({ type: "error", text: "Cannot reach the server. Is the backend running?" });
+      const data = await api(endpoint, { method: "POST", body });
+      login(data); // saves token + user
+      // Students with an admin-issued password must pick their own first.
+      navigate(data.user.mustChangePassword ? "/change-password" : dashboardPath(data.user.role), { replace: true });
+    } catch (err) {
+      setFeedback({ type: "error", text: err.message });
     } finally {
       setLoading(false);
     }
@@ -177,6 +170,11 @@ export default function AuthCard() {
                 )}
               </div>
               {errors[f] && <p className="error-text">{errors[f]}</p>}
+              {f === "loginPassword" && (
+                <p className="forgot-line">
+                  <Link to="/forgot-password">Forgot password?</Link>
+                </p>
+              )}
             </div>
           );
         })}

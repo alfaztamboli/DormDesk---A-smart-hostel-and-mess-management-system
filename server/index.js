@@ -4,6 +4,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 
 const authRoutes = require("./routes/auth");
+const studentRoutes = require("./routes/students");
 
 const app = express();
 
@@ -12,11 +13,18 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({ status: "DormDesk API running" }));
 app.use("/api/auth", authRoutes);
+app.use("/api/students", studentRoutes);
 
 const PORT = process.env.PORT || 5000;
+const { PASSWORD_REGEX } = require("./utils/validators");
 
 if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
   console.error("Missing MONGO_URI or JWT_SECRET in server/.env");
+  process.exit(1);
+}
+
+if (!PASSWORD_REGEX.test(process.env.DEFAULT_STUDENT_PASSWORD || "")) {
+  console.error("Set DEFAULT_STUDENT_PASSWORD in server/.env (8+ characters, with a letter and a number).");
   process.exit(1);
 }
 
@@ -30,3 +38,5 @@ mongoose
     console.error("MongoDB connection failed:", err.message);
     process.exit(1);
   });
+
+module.exports = app;

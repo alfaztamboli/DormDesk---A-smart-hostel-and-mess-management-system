@@ -1,7 +1,34 @@
-import Home from "./pages/Home.jsx";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
-// Only one page for now. When we add dashboards (phase 3) we will add
-// react-router here so each role gets its own URL.
+import Home from "./pages/Home.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
+import ChangePassword from "./pages/ChangePassword.jsx";
+import HostelAdminDashboard from "./pages/HostelAdminDashboard.jsx";
+import MessAdminDashboard from "./pages/MessAdminDashboard.jsx";
+import StudentDashboard from "./pages/StudentDashboard.jsx";
+
+// Each <Route> maps a URL to a page.
+// <ProtectedRoute roles={[...]}> decides who is allowed to open it.
 export default function App() {
-  return <Home />;
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
+
+          <Route path="/change-password" element={<ProtectedRoute><ChangePassword /></ProtectedRoute>} />
+          <Route path="/admin/hostel" element={<ProtectedRoute roles={["hostel_admin"]}><HostelAdminDashboard /></ProtectedRoute>} />
+          <Route path="/admin/mess" element={<ProtectedRoute roles={["mess_admin"]}><MessAdminDashboard /></ProtectedRoute>} />
+          <Route path="/student" element={<ProtectedRoute roles={["student"]}><StudentDashboard /></ProtectedRoute>} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  );
 }

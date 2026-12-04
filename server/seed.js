@@ -1,25 +1,41 @@
-// Creates ONE test student so you can try the Student login before the admin
-// "allocate ID" feature exists. Run once:  npm run seed
+// Creates (or repairs) ONE test student so you can try the Student login without the admin screen.
+// Run:  npm run seed          -> ID: STU001   Password: your DEFAULT_STUDENT_PASSWORD
+// Safe to run again: it resets the test student back to the default password and adds an email if missing.
+// Change TEST_EMAIL to YOUR real email if you want to test "forgot password" by email.
 require("dotenv").config();
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const User = require("./models/User");
 
+const TEST_EMAIL = "stu001@example.com";
+const DEFAULT_PASSWORD = process.env.DEFAULT_STUDENT_PASSWORD;
+if (!DEFAULT_PASSWORD) {
+  console.error("Set DEFAULT_STUDENT_PASSWORD in server/.env first.");
+  process.exit(1);
+}
+
 (async () => {
   await mongoose.connect(process.env.MONGO_URI);
-  const exists = await User.findOne({ loginId: "STU001" });
-  if (exists) {
-    console.log("Test student already exists (ID: STU001)");
+  const passwordHash = await bcrypt.hash(DEFAULT_PASSWORD, 10);
+  const existing = await User.findOne({ loginId: "STU001" });
+
+  if (existing) {
+    if (!existing.email) existing.email = TEST_EMAIL; // accounts from Phase 1 had no email
+    existing.password = passwordHash;
+    existing.mustChangePassword = true;
+    await existing.save();
+    console.log("Test student reset -> ID: STU001  Password: (your DEFAULT_STUDENT_PASSWORD)");
   } else {
     await User.create({
       role: "student",
       name: "Test Student",
       loginId: "STU001",
+      email: TEST_EMAIL,
       phone: "9876543210",
-      password: await bcrypt.hash("Student123", 10),
+      password: passwordHash,
       mustChangePassword: true,
     });
-    console.log("Created test student -> ID: STU001  Password: Student123");
+    console.log("Created test student -> ID: STU001  Password: (your DEFAULT_STUDENT_PASSWORD)");
   }
   await mongoose.disconnect();
 })();
