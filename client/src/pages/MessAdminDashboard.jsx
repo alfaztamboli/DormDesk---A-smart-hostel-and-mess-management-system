@@ -1,20 +1,13 @@
-import DashboardLayout, { FeatureGrid } from "../components/DashboardLayout.jsx";
+import DashboardLayout from "../components/DashboardLayout.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export default function MessAdminDashboard() {
+  const { user } = useAuth();
   return (
     <DashboardLayout title="Mess Admin Dashboard">
       <section className="panel">
-        <h2>Coming next</h2>
-        <p className="hint">These features from your flowchart will be built one by one.</p>
-        <FeatureGrid
-          items={[
-            "Weekly food menu",
-            "Mess complaints",
-            "Post mess notice",
-            "Pending mess fees",
-            "Send personal alert",
-          ]}
-        />
+        <h2>Welcome, {user.name}</h2>
+        <p className="hint">Open the menu (three lines, top left) to go to a section.</p>
       </section>
     </DashboardLayout>
   );

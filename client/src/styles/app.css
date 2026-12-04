@@ -80,20 +80,6 @@ th { font-weight: 600; color: rgba(255, 255, 255, 0.75); font-size: 0.78rem; tex
 .tag.ok { color: #c9f7dc; background: rgba(60, 200, 120, 0.22); }
 .tag.warn { color: #ffe7b8; background: rgba(255, 180, 60, 0.22); }
 
-/* ---------- Coming-soon cards ---------- */
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-.feature-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  font-size: 0.9rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px dashed rgba(255, 255, 255, 0.28);
-  border-radius: 12px;
-}
-.feature-card em { font-size: 0.72rem; font-style: normal; color: var(--blue); }
-
 /* ---------- Credentials pop-up ---------- */
 .modal-back {
   position: fixed;
@@ -136,3 +122,93 @@ th { font-weight: 600; color: rgba(255, 255, 255, 0.75); font-size: 0.78rem; tex
 }
 .forgot-line a { text-decoration: underline; text-underline-offset: 2px; }
 .link-btn { text-decoration: underline; text-underline-offset: 2px; }
+
+
+/* ---------- Three-line menu and side drawer ---------- */
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+.drawer-back {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0s 0.25s;
+}
+.drawer-back.show { opacity: 1; visibility: visible; transition: opacity 0.25s; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 45;
+  width: 280px;
+  max-width: 85vw;
+  padding: 18px 14px;
+  overflow-y: auto;
+  background: #0f1a3a;
+  border-right: 1px solid var(--glass-border);
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.5);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.25s, visibility 0s 0.25s;
+}
+.drawer.open { transform: none; visibility: visible; transition: transform 0.25s; }
+
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 6px; }
+.drawer-role { padding: 0 6px; margin-bottom: 14px; font-size: 0.78rem; color: rgba(255, 255, 255, 0.6); }
+.drawer-list { list-style: none; }
+.drawer-link {
+  display: block;
+  padding: 11px 14px;
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  border-radius: 10px;
+}
+.drawer-link:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+.drawer-link.active { background: var(--blue); color: var(--white); font-weight: 600; }
+
+/* ---------- Class dropdown and student details ---------- */
+.input-wrap select {
+  width: 100%;
+  padding: 11px 14px;
+  font: 400 0.92rem "Poppins", sans-serif;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  outline: none;
+}
+.input-wrap select:focus { border-color: var(--blue); }
+.input-wrap select.invalid { border-color: var(--danger); }
+.input-wrap select option { background: #0f1a3a; color: #ffffff; }
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+}
+.info-item span { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.6); }
+.info-item strong { font-size: 0.98rem; font-weight: 500; word-break: break-word; }

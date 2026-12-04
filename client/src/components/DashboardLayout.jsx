@@ -1,9 +1,22 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth, roleLabel } from "../context/AuthContext.jsx";
+import { MENUS } from "../menu.js";
 
 export default function DashboardLayout({ title, children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const items = MENUS[user.role] || [];
+  const close = () => setOpen(false);
+
+  // Press Escape to close the menu.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const onLogout = () => {
     logout();
@@ -13,8 +26,24 @@ export default function DashboardLayout({ title, children }) {
   return (
     <div className="page-bg">
       <header className="topbar">
-        <div className="topbar-brand">
-          Dorm<span>Desk</span>
+        <div className="topbar-left">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="side-menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div className="topbar-brand">
+            Dorm<span>Desk</span>
+          </div>
         </div>
         <div className="topbar-right">
           <div className="who">
@@ -25,24 +54,38 @@ export default function DashboardLayout({ title, children }) {
           <button className="ghost-btn" onClick={onLogout}>Logout</button>
         </div>
       </header>
+
+      {/* Dim background: click it to close the menu */}
+      <div className={`drawer-back ${open ? "show" : ""}`} onClick={close} aria-hidden="true" />
+
+      <nav id="side-menu" className={`drawer ${open ? "open" : ""}`} aria-label="Main menu" aria-hidden={!open}>
+        <div className="drawer-head">
+          <div className="topbar-brand">
+            Dorm<span>Desk</span>
+          </div>
+          <button type="button" className="icon-btn" onClick={close} aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <line x1="5" y1="5" x2="19" y2="19" />
+              <line x1="19" y1="5" x2="5" y2="19" />
+            </svg>
+          </button>
+        </div>
+        <p className="drawer-role">{roleLabel(user.role)}</p>
+        <ul className="drawer-list">
+          {items.map((item) => (
+            <li key={item.path}>
+              <NavLink to={item.path} end className={({ isActive }) => `drawer-link ${isActive ? "active" : ""}`} onClick={close}>
+                {item.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <main className="dash">
         <h1 className="dash-title">{title}</h1>
         {children}
       </main>
-    </div>
-  );
-}
-
-// Cards for features from the flowchart that are not built yet.
-export function FeatureGrid({ items }) {
-  return (
-    <div className="feature-grid">
-      {items.map((t) => (
-        <div className="feature-card" key={t}>
-          <span>{t}</span>
-          <em>Coming soon</em>
-        </div>
-      ))}
     </div>
   );
 }

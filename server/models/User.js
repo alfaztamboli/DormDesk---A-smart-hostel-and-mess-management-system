@@ -22,6 +22,8 @@ const userSchema = new mongoose.Schema(
 
     // Student details filled in by the hostel admin
     roomNo: { type: String, trim: true },
+     classYear: { type: String, enum: ["FY", "SY", "TY", "BE"] },
+    admissionYear: { type: Number },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
 
     // Forgot-password: we store only a HASH of the token, never the token itself.

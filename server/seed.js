@@ -21,6 +21,10 @@ if (!DEFAULT_PASSWORD) {
 
   if (existing) {
     if (!existing.email) existing.email = TEST_EMAIL; // accounts from Phase 1 had no email
+    existing.roomNo = existing.roomNo || "A-101";
+    existing.classYear = existing.classYear || "TY";
+    existing.admissionYear = existing.admissionYear || 2023;
+    existing.password = passwordHash;
     existing.password = passwordHash;
     existing.mustChangePassword = true;
     await existing.save();
@@ -32,6 +36,9 @@ if (!DEFAULT_PASSWORD) {
       loginId: "STU001",
       email: TEST_EMAIL,
       phone: "9876543210",
+      roomNo: "A-101",
+      classYear: "TY",
+      admissionYear: 2023,
       password: passwordHash,
       mustChangePassword: true,
     });

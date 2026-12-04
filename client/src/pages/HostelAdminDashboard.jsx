@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import { validators } from "../utils/validators.js";
-import DashboardLayout, { FeatureGrid } from "../components/DashboardLayout.jsx";
+import DashboardLayout from "../components/DashboardLayout.jsx";
 import FormField from "../components/FormField.jsx";
 
-const EMPTY = { loginId: "", name: "", email: "", phone: "", roomNo: "" };
+const CLASS_OPTIONS = ["FY", "SY", "TY", "BE"];
+const EMPTY = { loginId: "", name: "", email: "", phone: "", roomNo: "", classYear: "", admissionYear: "" };
 
 export default function HostelAdminDashboard() {
   const [students, setStudents] = useState([]);
@@ -26,7 +27,8 @@ export default function HostelAdminDashboard() {
   }, []);
 
   const set = (k) => (val) => {
-    setForm((f) => ({ ...f, [k]: k === "phone" ? val.replace(/\D/g, "").slice(0, 10) : val }));
+      const clean = k === "phone" ? val.replace(/\D/g, "").slice(0, 10) : k === "admissionYear" ? val.replace(/\D/g, "").slice(0, 4) : val;
+    setForm((f) => ({ ...f, [k]: clean }));
     if (errors[k]) setErrors((e) => ({ ...e, [k]: "" }));
   };
 
@@ -40,6 +42,9 @@ export default function HostelAdminDashboard() {
       if (m) found[k] = m;
     });
     if (form.roomNo && !/^[A-Za-z0-9 -]{1,10}$/.test(form.roomNo.trim())) found.roomNo = "Letters, numbers, space or - only (max 10).";
+        if (!CLASS_OPTIONS.includes(form.classYear)) found.classYear = "Choose FY, SY, TY or BE.";
+    const adm = Number(form.admissionYear);
+    if (!Number.isInteger(adm) || adm < 2000 || adm > new Date().getFullYear()) found.admissionYear = "Enter a valid year, e.g. 2023.";
     setErrors(found);
     if (Object.keys(found).length) return;
 
@@ -53,6 +58,8 @@ export default function HostelAdminDashboard() {
           email: form.email.trim(),
           phone: form.phone,
           roomNo: form.roomNo.trim(),
+          classYear: form.classYear,
+          admissionYear: Number(form.admissionYear),
         },
       });
       setCreds({ loginId: data.student.loginId, name: data.student.name, tempPassword: data.tempPassword });
@@ -89,7 +96,7 @@ export default function HostelAdminDashboard() {
   };
 
   return (
-    <DashboardLayout title="Hostel Admin Dashboard">
+    <DashboardLayout title="Students">
       {creds && (
         <div className="modal-back" role="dialog" aria-modal="true">
           <div className="modal">
@@ -117,6 +124,19 @@ export default function HostelAdminDashboard() {
           <FormField id="email" label="Student email" type="email" value={form.email} onChange={set("email")} error={errors.email} placeholder="Used for password reset" />
           <FormField id="phone" label="Mobile number" type="tel" inputMode="numeric" prefix="+91" value={form.phone} onChange={set("phone")} error={errors.phone} placeholder="10 digits" />
           <FormField id="roomNo" label="Room number (optional)" value={form.roomNo} onChange={set("roomNo")} error={errors.roomNo} placeholder="e.g. A-101" />
+                    <div className="field">
+            <label htmlFor="classYear">Class</label>
+            <div className="input-wrap">
+              <select id="classYear" value={form.classYear} onChange={(e) => set("classYear")(e.target.value)} className={errors.classYear ? "invalid" : ""}>
+                <option value="">Select class</option>
+                {CLASS_OPTIONS.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+            {errors.classYear && <p className="error-text">{errors.classYear}</p>}
+          </div>
+          <FormField id="admissionYear" label="Admission year" inputMode="numeric" value={form.admissionYear} onChange={set("admissionYear")} error={errors.admissionYear} placeholder="e.g. 2023" />
           <div className="form-submit">
             <button className="submit-btn" type="submit" disabled={loading}>{loading ? "Creating…" : "Create student login"}</button>
           </div>
@@ -133,14 +153,15 @@ export default function HostelAdminDashboard() {
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>ID</th><th>Name</th><th>Room</th><th>Email</th><th>Mobile</th><th>Status</th><th></th></tr>
+                <tr><th>ID</th><th>Name</th><th>Room</th><th>Class (admitted)</th><th>Email</th><th>Mobile</th><th>Status</th><th></th></tr>
               </thead>
               <tbody>
                 {students.map((s) => (
                   <tr key={s._id}>
                     <td>{s.loginId}</td>
                     <td>{s.name}</td>
-                    <td>{s.roomNo || "-"}</td>
+                    <td>{s.roomNo || "-"}</td>                    <td>{s.classYear ? `${s.classYear}${s.admissionYear ? ` (${s.admissionYear})` : ""}` : "-"}</td>
+
                     <td>{s.email}</td>
                     <td>{s.phone}</td>
                     <td>{s.mustChangePassword ? <span className="tag warn">Not logged in yet</span> : <span className="tag ok">Active</span>}</td>
@@ -151,20 +172,6 @@ export default function HostelAdminDashboard() {
             </table>
           </div>
         )}
-      </section>
-
-      <section className="panel">
-        <h2>More features</h2>
-        <FeatureGrid
-          items={[
-            "Mark attendance",
-            "Post hostel notice",
-            "Approve / reject leave requests",
-            "Hostel complaints",
-            "Pending fees",
-            "Send personal alert",
-          ]}
-        />
       </section>
     </DashboardLayout>
   );

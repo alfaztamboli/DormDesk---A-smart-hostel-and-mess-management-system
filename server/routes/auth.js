@@ -28,6 +28,10 @@ const publicUser = (u) => ({
   role: u.role,
   email: u.email,
   loginId: u.loginId,
+  phone: u.phone,
+  roomNo: u.roomNo,
+  classYear: u.classYear,
+  admissionYear: u.admissionYear,
   mustChangePassword: u.mustChangePassword,
 });
 

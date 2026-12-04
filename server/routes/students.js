@@ -10,15 +10,10 @@ const router = express.Router();
 router.use(requireAuth, requireRole("hostel_admin"));
 
 const STUDENT_ID_REGEX = /^[A-Za-z0-9_-]{3,30}$/;
-
-// The same starting password for every new student comes from server/.env (DEFAULT_STUDENT_PASSWORD).
-// It is kept out of the code so it never ends up on GitHub. Students must change it at first login.
 const defaultPassword = () => process.env.DEFAULT_STUDENT_PASSWORD;
-
-// POST /api/students  -> admin creates a student (types the ID; password = the common default)
 router.post("/", async (req, res) => {
   try {
-    const { loginId, name, email, phone, roomNo } = req.body;
+    const { loginId, name, email, phone, roomNo, classYear,admissionYear } = req.body;
 
     if (!STUDENT_ID_REGEX.test(loginId || "")) {
       return res.status(400).json({ message: "Student ID: 3-30 letters, numbers, - or _." });
@@ -28,6 +23,16 @@ router.post("/", async (req, res) => {
     if (!PHONE_REGEX.test(phone || "")) return res.status(400).json({ message: "Phone must be 10 digits and start with 7, 8 or 9." });
     if (roomNo && !/^[A-Za-z0-9 -]{1,10}$/.test(roomNo)) {
       return res.status(400).json({ message: "Room number can have letters, numbers, space or -." });
+    }
+        if (roomNo && !/^[A-Za-z0-9 -]{1,10}$/.test(roomNo)) {
+      return res.status(400).json({ message: "Room number can have letters, numbers, space or -." });
+    }
+    if (!["FY", "SY", "TY", "BE"].includes(classYear)) {
+      return res.status(400).json({ message: "Choose the student's class: FY, SY, TY or BE." });
+    }
+    const admYear = Number(admissionYear);
+    if (!Number.isInteger(admYear) || admYear < 2000 || admYear > new Date().getFullYear()) {
+      return res.status(400).json({ message: "Enter a valid admission year (for example 2023)." });
     }
 
     if (await User.findOne({ loginId })) return res.status(409).json({ message: "This Student ID already exists." });
@@ -41,6 +46,8 @@ router.post("/", async (req, res) => {
       email,
       phone,
       roomNo: roomNo || undefined,
+      classYear,
+      admissionYear: admYear,
       password: await bcrypt.hash(tempPassword, 10),
       mustChangePassword: true,
       createdBy: req.user._id,
@@ -48,7 +55,7 @@ router.post("/", async (req, res) => {
 
     // Returned so the admin can read it out to the student. The database stores only a hash.
     res.status(201).json({
-      student: { id: student._id, loginId, name, email, phone, roomNo: student.roomNo },
+           student: { id: student._id, loginId, name, email, phone, roomNo: student.roomNo, classYear, admissionYear: admYear },
       tempPassword,
     });
   } catch (err) {
@@ -60,7 +67,7 @@ router.post("/", async (req, res) => {
 // GET /api/students  -> list all students
 router.get("/", async (req, res) => {
   const students = await User.find({ role: "student" })
-    .select("loginId name email phone roomNo mustChangePassword createdAt")
+       .select("loginId name email phone roomNo classYear admissionYear mustChangePassword createdAt")
     .sort({ createdAt: -1 });
   res.json({ students });
 });
