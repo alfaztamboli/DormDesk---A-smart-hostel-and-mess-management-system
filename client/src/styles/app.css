@@ -212,3 +212,8 @@ th { font-weight: 600; color: rgba(255, 255, 255, 0.75); font-size: 0.78rem; tex
 }
 .info-item span { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.6); }
 .info-item strong { font-size: 0.98rem; font-weight: 500; word-break: break-word; }
+
+/* ---------- Edit student pop-up ---------- */
+.modal.wide { max-width: 680px; max-height: 92vh; overflow-y: auto; }
+.span-all { grid-column: 1 / -1; }
+.row-actions { display: flex; gap: 14px; }
