@@ -217,3 +217,47 @@ th { font-weight: 600; color: rgba(255, 255, 255, 0.75); font-size: 0.78rem; tex
 .modal.wide { max-width: 680px; max-height: 92vh; overflow-y: auto; }
 .span-all { grid-column: 1 / -1; }
 .row-actions { display: flex; gap: 14px; }
+
+
+/* ---------- Attendance ---------- */
+.toolbar { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.toolbar .field { margin-bottom: 0; }
+.toolbar-title { margin: 0; align-self: center; }
+.toolbar-note { margin: 0 0 10px; }
+.toolbar-spacer { flex: 1; }
+.bottom-bar { margin: 16px 0 0; }
+.date-field { min-width: 200px; }
+.search-box { min-width: 240px; }
+.input-wrap input[type="date"] { color-scheme: dark; }
+.unsaved { align-self: center; font-size: 0.8rem; color: #ffe7b8; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+}
+.stat-card span { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.65); }
+.stat-card strong { font-size: 1.9rem; font-weight: 600; line-height: 1; }
+.stat-card.present strong { color: #7be3a4; }
+.stat-card.absent strong { color: #ff8a8a; }
+
+.seg { display: inline-flex; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 9px; }
+.seg-btn {
+  padding: 7px 16px;
+  font: 500 0.8rem "Poppins", sans-serif;
+  color: rgba(255, 255, 255, 0.78);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.seg-btn + .seg-btn { border-left: 1px solid rgba(255, 255, 255, 0.28); }
+.seg-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.seg-btn.present.on { background: rgba(70, 205, 130, 0.9); color: #04210f; font-weight: 600; }
+.seg-btn.absent.on { background: rgba(255, 115, 115, 0.92); color: #3a0606; font-weight: 600; }
+
+.tag.bad { color: #ffd0d0; background: rgba(255, 90, 90, 0.22); }
