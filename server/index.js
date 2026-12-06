@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 const authRoutes = require("./routes/auth");
 const studentRoutes = require("./routes/students");
 const attendanceRoutes = require("./routes/attendance");
+const noticeRoutes = require("./routes/notices");
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/api/health", (req, res) =>
 app.use("/api/auth", authRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/attendance", attendanceRoutes);
+app.use("/api/notices", noticeRoutes);
 
 const PORT = process.env.PORT || 5000;
 const { PASSWORD_REGEX } = require("./utils/validators");

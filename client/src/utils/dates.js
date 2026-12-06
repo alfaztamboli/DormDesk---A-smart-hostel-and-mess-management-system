@@ -7,3 +7,8 @@ export const prettyDate = (d, short = false) =>
       ? { weekday: "short", day: "numeric", month: "short", year: "numeric" }
       : { weekday: "long", day: "numeric", month: "long", year: "numeric" }
   );
+
+  
+// Turns a timestamp from the server into text like "6 Dec 2026, 11:30 am".
+export const prettyDateTime = (iso) =>
+  new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });

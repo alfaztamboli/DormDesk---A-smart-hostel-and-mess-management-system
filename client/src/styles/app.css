@@ -59,12 +59,12 @@
   margin-bottom: 22px;
   padding: 22px;
   background: var(--glass);
-  border: 1px solid var(--glass-border);
+  border: 5px solid var(--glass-border);
   border-radius: 16px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.panel h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
+.panel h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: 6px; }
 .hint { font-size: 0.84rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 14px; }
 
 .grid-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 18px; }
@@ -261,3 +261,38 @@ th { font-weight: 600; color: rgba(255, 255, 255, 0.75); font-size: 0.78rem; tex
 .seg-btn.absent.on { background: rgba(255, 115, 115, 0.92); color: #3a0606; font-weight: 600; }
 
 .tag.bad { color: #ffd0d0; background: rgba(255, 90, 90, 0.22); }
+
+
+/* ---------- Notices ---------- */
+.input-wrap textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font: 400 0.92rem "Poppins", sans-serif;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+}
+.input-wrap textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
+.input-wrap textarea:focus { border-color: var(--blue); background: rgba(255, 255, 255, 0.18); }
+.input-wrap textarea.invalid { border-color: var(--danger); }
+.counter { display: block; margin-top: 4px; text-align: right; font-size: 0.72rem; color: rgba(255, 255, 255, 0.55); }
+
+.notice-list { display: flex; flex-direction: column; gap: 12px; }
+.notice {
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+}
+.notice-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.notice-head h3 { font-size: 1rem; font-weight: 600; word-break: break-word; }
+.notice-body { margin-bottom: 12px; font-size: 0.9rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: rgba(255, 255, 255, 0.9); }
+.notice-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.notice-foot small { font-size: 0.74rem; color: rgba(255, 255, 255, 0.6); }
+
+.seg-btn.neutral.on { background: var(--blue); color: var(--white); font-weight: 600; }
+.submit-btn.danger { background: #d64545; }
+.submit-btn.danger:hover { background: #e05a5a; }

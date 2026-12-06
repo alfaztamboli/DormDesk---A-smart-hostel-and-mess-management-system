@@ -12,6 +12,8 @@ import StudentDashboard from "./pages/StudentDashboard.jsx";
 import ComingSoon from "./pages/ComingSoon.jsx";
 import HostelAttendance from "./pages/HostelAttendance.jsx";
 import StudentAttendance from "./pages/StudentAttendance.jsx";
+import NoticesAdmin from "./pages/NoticesAdmin.jsx";
+import StudentNotices from "./pages/StudentNotices.jsx";
 
 // Each <Route> maps a URL to a page.
 // <ProtectedRoute roles={[...]}> decides who is allowed to open it.
@@ -27,11 +29,14 @@ export default function App() {
           <Route path="/change-password" element={<ProtectedRoute><ChangePassword /></ProtectedRoute>} />
           <Route path="/admin/hostel" element={<ProtectedRoute roles={["hostel_admin"]}><HostelAdminDashboard /></ProtectedRoute>} />
           <Route path="/admin/hostel/attendance" element={<ProtectedRoute roles={["hostel_admin"]}><HostelAttendance /></ProtectedRoute>} />
+          <Route path="/admin/hostel/notices" element={<ProtectedRoute roles={["hostel_admin"]}><NoticesAdmin /></ProtectedRoute>} />
           <Route path="/admin/hostel/:section" element={<ProtectedRoute roles={["hostel_admin"]}><ComingSoon /></ProtectedRoute>} />
           <Route path="/admin/mess" element={<ProtectedRoute roles={["mess_admin"]}><MessAdminDashboard /></ProtectedRoute>} />
+          <Route path="/admin/mess/notices" element={<ProtectedRoute roles={["mess_admin"]}><NoticesAdmin /></ProtectedRoute>} />
           <Route path="/admin/mess/:section" element={<ProtectedRoute roles={["mess_admin"]}><ComingSoon /></ProtectedRoute>} />
           <Route path="/student" element={<ProtectedRoute roles={["student"]}><StudentDashboard /></ProtectedRoute>} />
           <Route path="/student/attendance" element={<ProtectedRoute roles={["student"]}><StudentAttendance /></ProtectedRoute>} />
+          <Route path="/student/notices" element={<ProtectedRoute roles={["student"]}><StudentNotices /></ProtectedRoute>} />
           <Route path="/student/:section" element={<ProtectedRoute roles={["student"]}><ComingSoon /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
