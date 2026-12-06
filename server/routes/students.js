@@ -1,6 +1,7 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
+const Attendance = require("../models/Attendance");
 const { requireAuth, requireRole } = require("../middleware/auth");
 const { PHONE_REGEX, EMAIL_REGEX, NAME_REGEX } = require("../utils/validators");
 
@@ -218,6 +219,26 @@ router.post("/:id/reset-password", async (req, res) => {
     res.json({ tempPassword });
   } catch {
     res.status(400).json({ message: "Invalid student." });
+  }
+});
+
+// DELETE /api/students/:id  -> admin removes a student for good, together with their attendance
+router.delete("/:id", async (req, res) => {
+  try {
+    // role: "student" means an admin account can never be deleted through this route.
+    const student = await User.findOne({ _id: req.params.id, role: "student" });
+    if (!student) return res.status(404).json({ message: "Student not found." });
+
+    await student.deleteOne();
+    // Attendance counts are taken straight from these records, so leftovers would make
+    // "present + absent" larger than the number of students.
+    const removed = await Attendance.deleteMany({ student: student._id });
+
+    res.json({ message: "Student deleted.", attendanceRemoved: removed.deletedCount || 0 });
+  } catch (err) {
+    if (err.name === "CastError") return res.status(400).json({ message: "Invalid student." });
+    console.error(err);
+    res.status(500).json({ message: "Server error. Please try again." });
   }
 });
 

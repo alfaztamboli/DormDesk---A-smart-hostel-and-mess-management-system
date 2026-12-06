@@ -85,6 +85,11 @@ export default function HostelAdminDashboard() {
   const [editMsg, setEditMsg] = useState(null);
   const [editLoading, setEditLoading] = useState(false);
 
+    // Delete pop-up
+  const [deleting, setDeleting] = useState(null); // the student waiting for confirmation
+  const [deleteMsg, setDeleteMsg] = useState(null);
+  const [deleteBusy, setDeleteBusy] = useState(false);
+
   const load = () =>
     api("/students")
       .then((d) => setStudents(d.students))
@@ -173,6 +178,20 @@ export default function HostelAdminDashboard() {
       setListError(err.message);
     }
   };
+    // ----- Delete a student -----
+  const confirmDelete = async () => {
+    setDeleteBusy(true);
+    setDeleteMsg(null);
+    try {
+      await api(`/students/${deleting._id}`, { method: "DELETE" });
+      setDeleting(null);
+      load();
+    } catch (err) {
+      setDeleteMsg({ type: "error", text: err.message });
+    } finally {
+      setDeleteBusy(false);
+    }
+  };
 
   const copy = async () => {
     const text = `DormDesk login\nStudent ID: ${creds.loginId}\nDefault password: ${creds.tempPassword}`;
@@ -221,6 +240,21 @@ export default function HostelAdminDashboard() {
         </div>
       )}
 
+      {deleting && (
+        <div className="modal-back" role="dialog" aria-modal="true">
+          <div className="modal">
+            <h3>Delete this student?</h3>
+            <p><strong>{deleting.name}</strong> ({deleting.loginId}) will be removed, and their login will stop working at once. Their attendance records are deleted too. This cannot be undone.</p>
+            <p className="hint">If you only want to change their details or password, use Edit or Reset instead.</p>
+            {deleteMsg && <div className={`feedback ${deleteMsg.type}`}>{deleteMsg.text}</div>}
+            <div className="modal-actions">
+              <button className="ghost-btn" onClick={() => setDeleting(null)}>Cancel</button>
+              <button className="submit-btn small danger" onClick={confirmDelete} disabled={deleteBusy}>{deleteBusy ? "Deleting…" : "Delete student"}</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <section className="panel">
         <h2>Add a student</h2>
         <p className="hint">You choose the Student ID (for example the college roll number). Every new student starts with the same default password and must change it at first login.</p>
@@ -257,7 +291,9 @@ export default function HostelAdminDashboard() {
                     <td>
                       <div className="row-actions">
                         <button className="link-btn" onClick={() => openEdit(s)}>Edit</button>
-                        <button className="link-btn" onClick={() => reissue(s)}>Reset to default password</button>
+                        <button className="link-btn" onClick={() => reissue(s)}>Reset password</button>
+                                                <button className="link-btn" onClick={() => { setDeleting(s); setDeleteMsg(null); }}>Delete</button>
+                        
                       </div>
                     </td>
                   </tr>

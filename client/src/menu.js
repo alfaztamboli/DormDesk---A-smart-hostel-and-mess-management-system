@@ -19,6 +19,7 @@ export const MENUS = {
   student: [
     { label: "Overview", path: "/student" },
     { label: "Notices", path: "/student/notices" },
+   { label: "Mess menu", path: "/student/menu" },
     { label: "Fees", path: "/student/fees" },
     { label: "Complaints", path: "/student/complaints" },
     { label: "Attendance", path: "/student/attendance" },

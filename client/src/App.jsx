@@ -14,6 +14,8 @@ import HostelAttendance from "./pages/HostelAttendance.jsx";
 import StudentAttendance from "./pages/StudentAttendance.jsx";
 import NoticesAdmin from "./pages/NoticesAdmin.jsx";
 import StudentNotices from "./pages/StudentNotices.jsx";
+import MessMenuAdmin from "./pages/MessMenuAdmin.jsx";
+import StudentMenu from "./pages/StudentMenu.jsx";
 
 // Each <Route> maps a URL to a page.
 // <ProtectedRoute roles={[...]}> decides who is allowed to open it.
@@ -33,10 +35,12 @@ export default function App() {
           <Route path="/admin/hostel/:section" element={<ProtectedRoute roles={["hostel_admin"]}><ComingSoon /></ProtectedRoute>} />
           <Route path="/admin/mess" element={<ProtectedRoute roles={["mess_admin"]}><MessAdminDashboard /></ProtectedRoute>} />
           <Route path="/admin/mess/notices" element={<ProtectedRoute roles={["mess_admin"]}><NoticesAdmin /></ProtectedRoute>} />
+          <Route path="/admin/mess/menu" element={<ProtectedRoute roles={["mess_admin"]}><MessMenuAdmin /></ProtectedRoute>} />
           <Route path="/admin/mess/:section" element={<ProtectedRoute roles={["mess_admin"]}><ComingSoon /></ProtectedRoute>} />
           <Route path="/student" element={<ProtectedRoute roles={["student"]}><StudentDashboard /></ProtectedRoute>} />
           <Route path="/student/attendance" element={<ProtectedRoute roles={["student"]}><StudentAttendance /></ProtectedRoute>} />
           <Route path="/student/notices" element={<ProtectedRoute roles={["student"]}><StudentNotices /></ProtectedRoute>} />
+          <Route path="/student/menu" element={<ProtectedRoute roles={["student"]}><StudentMenu /></ProtectedRoute>} />
           <Route path="/student/:section" element={<ProtectedRoute roles={["student"]}><ComingSoon /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
