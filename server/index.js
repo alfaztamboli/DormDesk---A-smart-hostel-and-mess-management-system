@@ -8,6 +8,8 @@ const studentRoutes = require("./routes/students");
 const attendanceRoutes = require("./routes/attendance");
 const noticeRoutes = require("./routes/notices");
 const menuRoutes = require("./routes/menu");
+const alertRoutes = require("./routes/alerts");
+const complaintRoutes = require("./routes/complaints");
 
 const app = express();
 
@@ -22,6 +24,8 @@ app.use("/api/students", studentRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/notices", noticeRoutes);
 app.use("/api/menu", menuRoutes);
+app.use("/api/alerts", alertRoutes);
+app.use("/api/complaints", complaintRoutes);
 const PORT = process.env.PORT || 5000;
 const { PASSWORD_REGEX } = require("./utils/validators");
 

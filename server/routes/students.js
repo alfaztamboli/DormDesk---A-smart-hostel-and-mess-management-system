@@ -2,6 +2,8 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 const Attendance = require("../models/Attendance");
+const Alert = require("../models/Alert");
+const Complaint = require("../models/Complaint");
 const { requireAuth, requireRole } = require("../middleware/auth");
 const { PHONE_REGEX, EMAIL_REGEX, NAME_REGEX } = require("../utils/validators");
 
@@ -233,7 +235,8 @@ router.delete("/:id", async (req, res) => {
     // Attendance counts are taken straight from these records, so leftovers would make
     // "present + absent" larger than the number of students.
     const removed = await Attendance.deleteMany({ student: student._id });
-
+      await Alert.deleteMany({ recipient: student._id }); 
+      await Complaint.deleteMany({ student: student._id }); 
     res.json({ message: "Student deleted.", attendanceRemoved: removed.deletedCount || 0 });
   } catch (err) {
     if (err.name === "CastError") return res.status(400).json({ message: "Invalid student." });

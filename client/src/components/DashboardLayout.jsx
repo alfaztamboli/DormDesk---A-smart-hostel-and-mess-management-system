@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth, roleLabel } from "../context/AuthContext.jsx";
 import { MENUS } from "../menu.js";
+import { api } from "../api.js";
 
 export default function DashboardLayout({ title, children }) {
   const { user, logout } = useAuth();
@@ -10,6 +11,21 @@ export default function DashboardLayout({ title, children }) {
   const items = MENUS[user.role] || [];
   const close = () => setOpen(false);
 
+  // Students see how many alerts they have not read yet (a badge on the menu).
+  const [unread, setUnread] = useState(0);
+  useEffect(() => {
+    if (user.role !== "student") return;
+    let alive = true;
+    api("/alerts/unread-count")
+      .then((d) => alive && setUnread(d.unread))
+      .catch(() => {}); // the badge is a nicety, so a failure is silently ignored
+    const onChange = (e) => setUnread(e.detail.unread);
+    window.addEventListener("dormdesk:alerts-changed", onChange);
+    return () => {
+      alive = false;
+      window.removeEventListener("dormdesk:alerts-changed", onChange);
+    };
+  }, [user.role]);
   // Press Escape to close the menu.
   useEffect(() => {
     if (!open) return;
@@ -35,6 +51,7 @@ export default function DashboardLayout({ title, children }) {
             aria-expanded={open}
             aria-controls="side-menu"
           >
+                        {unread > 0 && <span className="menu-dot" aria-label={`${unread} unread alerts`} />}
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <line x1="3" y1="6" x2="21" y2="6" />
               <line x1="3" y1="12" x2="21" y2="12" />
@@ -76,6 +93,7 @@ export default function DashboardLayout({ title, children }) {
             <li key={item.path}>
               <NavLink to={item.path} end className={({ isActive }) => `drawer-link ${isActive ? "active" : ""}`} onClick={close}>
                 {item.label}
+                                {item.path === "/student/alerts" && unread > 0 && <span className="badge">{unread}</span>}
               </NavLink>
             </li>
           ))}

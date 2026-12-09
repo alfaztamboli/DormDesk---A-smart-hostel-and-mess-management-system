@@ -361,3 +361,45 @@ th { font-weight: 600; color: rgba(255, 255, 255, 0.75); font-size: 0.78rem; tex
   .menu-card { transition: none; }
   .menu-card:hover { transform: none; }
 }
+
+
+
+/* ---------- Personal alerts and the unread badge ---------- */
+.notice.unread { border-color: var(--blue); box-shadow: inset 4px 0 0 var(--blue); }
+.icon-btn { position: relative; }
+.menu-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  background: #ff6b6b;
+  border: 2px solid #0f1a3a;
+  border-radius: 50%;
+}
+.drawer-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.badge {
+  min-width: 22px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  color: #3a0606;
+  background: #ff8a8a;
+  border-radius: 20px;
+}
+.row-actions .tag { align-self: center; }
+
+
+/* ---------- Complaints ---------- */
+.tag.info { color: #d3e4ff; background: rgba(90, 150, 255, 0.28); }
+.notice-who { margin-bottom: 8px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.7); }
+.reply-box {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: rgba(90, 150, 255, 0.12);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+}
+.reply-box span { display: block; margin-bottom: 4px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.65); }
+.reply-box p { font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; margin: 0; }
